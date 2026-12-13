@@ -52,8 +52,8 @@ const words=()=>BOOKS[bookI][1];
 function pool(){const g=+$('group').value;if(g<0)return words();return words().slice(g*GROUP,(g+1)*GROUP)}
 function pick(p){p=p&&p.length?p:words();return p[Math.floor(Math.random()*p.length)]}
 let curAudio=null;
-function playFile(src,slow){if(curAudio)curAudio.pause();curAudio=new Audio(src);curAudio.playbackRate=slow?0.65:1;curAudio.play().catch(()=>{})}
-function speak(t,slow){if(cur&&t===cur[0])playFile('audio/'+cur[4]+'.mp3',slow);else if(window.Android)Android.speak(t,!!slow)}
+function playFile(src,slow,fallback){if(curAudio)curAudio.pause();curAudio=new Audio(src);curAudio.playbackRate=slow?0.65:1;curAudio.onerror=()=>{if(fallback&&window.Android)Android.speak(fallback,!!slow)};curAudio.play().catch(()=>{if(fallback&&window.Android)Android.speak(fallback,!!slow)})}
+function speak(t,slow){if(cur&&t===cur[0])playFile('audio/'+cur[4]+'.mp3',slow,t);else if(window.Android)Android.speak(t,!!slow)}
 function toggleAccent(){accent=accent==='en-US'?'en-GB':'en-US';$('accent').textContent=accent==='en-US'?'🇺🇸 美音':'🇬🇧 英音';next()}
 function phon(w){return accent==='en-US'?(w[2]||w[1]):(w[1]||w[2])}
 function stat(){const all=BOOKS.flatMap(b=>b[1]);const k=all.filter(w=>S.known[w[0]]).length;
